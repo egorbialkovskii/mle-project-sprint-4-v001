@@ -1,72 +1,37 @@
-# Подготовка виртуальной машины
+# Рекомендации музыкальных треков
 
-## Склонируйте репозиторий
+Проект рассчитывает популярные, персональные и похожие музыкальные треки. Первая часть выполнена в `recommendations.ipynb`.
 
-Склонируйте репозиторий проекта:
+## Подготовка
 
-```
-git clone https://github.com/yandex-praktikum/mle-project-sprint-4-v001.git
-```
-
-## Активируйте виртуальное окружение
-
-Используйте то же самое виртуальное окружение, что и созданное для работы с уроками. Если его не существует, то его следует создать.
-
-Создать новое виртуальное окружение можно командой:
-
-```
-python3 -m venv env_recsys_start
-```
-
-После его инициализации следующей командой
-
-```
-. env_recsys_start/bin/activate
-```
-
-установите в него необходимые Python-пакеты следующей командой
-
-```
+```bash
+git clone https://github.com/egorbialkovskii/mle-project-sprint-4-v001.git
+cd mle-project-sprint-4-v001
+python3 -m venv ../env_sprint4
+source ../env_sprint4/bin/activate
 pip install -r requirements.txt
-```
-
-### Скачайте файлы с данными
-
-Для начала работы понадобится три файла с данными:
-- [tracks.parquet](https://storage.yandexcloud.net/mle-data/ym/tracks.parquet)
-- [catalog_names.parquet](https://storage.yandexcloud.net/mle-data/ym/catalog_names.parquet)
-- [interactions.parquet](https://storage.yandexcloud.net/mle-data/ym/interactions.parquet)
- 
-Скачайте их в директорию локального репозитория. Для удобства вы можете воспользоваться командой wget:
-
-```
 wget https://storage.yandexcloud.net/mle-data/ym/tracks.parquet
-
 wget https://storage.yandexcloud.net/mle-data/ym/catalog_names.parquet
-
 wget https://storage.yandexcloud.net/mle-data/ym/interactions.parquet
 ```
 
-## Запустите Jupyter Lab
+Укажите ключи S3 в переменных окружения `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, имя бакета — в `BUCKET_NAME`.
 
-Запустите Jupyter Lab в командной строке
-
-```
+```bash
 jupyter lab --ip=0.0.0.0 --no-browser
 ```
 
-# Расчёт рекомендаций
+Откройте `recommendations.ipynb` и выполните ячейки сверху вниз. События читаются порциями, так как их очень много.
 
-Код для выполнения первой части проекта находится в файле `recommendations.ipynb`. Изначально, это шаблон. Используйте его для выполнения первой части проекта.
+## Результаты первой части
 
-# Сервис рекомендаций
+В S3 по пути `recsys/data/` сохраняются `items.parquet` и `events.parquet`.
 
-Код сервиса рекомендаций находится в файле `recommendations_service.py`.
+В `recsys/recommendations/` сохраняются:
 
-<*укажите здесь необходимые шаги для запуска сервиса рекомендаций*>
+- `top_popular.parquet` — популярные треки;
+- `personal_als.parquet` — персональные рекомендации ALS;
+- `similar.parquet` — похожие треки;
+- `recommendations.parquet` — рекомендации после ранжирования.
 
-# Инструкции для тестирования сервиса
-
-Код для тестирования сервиса находится в файле `test_service.py`.
-
-<*укажите здесь необходимые шаги для тестирования сервиса рекомендаций*>
+Метрики качества рассчитаны в конце ноутбука на тестовой выборке.
