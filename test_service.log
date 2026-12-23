@@ -1,0 +1,21 @@
+1. Пользователь без персональных рекомендаций
+GET /recommendations?user_id=2000000000&k=10: HTTP 200
+Популярные треки:
+{"user_id": 2000000000, "recommendations": [53404, 33311009, 178529, 35505245, 24692821, 795836, 6705392, 32947997, 37384, 45499814], "sources": ["popular", "popular", "popular", "popular", "popular", "popular", "popular", "popular", "popular", "popular"], "online_history_size": 0}
+OK
+
+2. Персональные рекомендации без онлайн-истории
+GET /recommendations?user_id=0&k=10: HTTP 200
+Офлайн-рекомендации:
+{"user_id": 0, "recommendations": [3690487, 2809664, 9980489, 12018651, 10302216, 2809659, 2626075, 29670528, 5034952, 25812348], "sources": ["offline", "offline", "offline", "offline", "offline", "offline", "offline", "offline", "offline", "offline"], "online_history_size": 0}
+OK
+
+3. Персональные рекомендации с онлайн-историей
+Новое прослушивание: {'user_id': 0, 'track_id': 3690487}
+POST /events: HTTP 200
+GET /recommendations?user_id=0&k=10: HTTP 200
+Смешанные рекомендации:
+{"user_id": 0, "recommendations": [580648, 2809664, 580642, 9980489, 817598, 12018651, 10302216, 2809659, 17656948, 2626075], "sources": ["online", "offline", "online", "offline", "online", "offline", "online", "offline", "online", "offline"], "online_history_size": 1}
+OK
+
+Все три теста прошли
